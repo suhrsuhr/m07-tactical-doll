@@ -1,0 +1,25 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://scripts/game.gd" id="1_game"]
+[ext_resource type="PackedScene" path="res://scenes/hud.tscn" id="2_hud"]
+[ext_resource type="Script" path="res://scripts/arena.gd" id="3_arena"]
+[ext_resource type="PackedScene" path="res://scenes/comic.tscn" id="4_comic"]
+[ext_resource type="Script" path="res://scripts/range_ring.gd" id="5_ring"]
+
+[node name="Main" type="Node2D"]
+script = ExtResource("1_game")
+
+[node name="Arena" type="Node2D" parent="."]
+script = ExtResource("3_arena")
+
+[node name="RangeRing" type="Node2D" parent="."]
+script = ExtResource("5_ring")
+
+[node name="Camera" type="Camera2D" parent="."]
+position_smoothing_enabled = true
+position_smoothing_speed = 9.0
+limit_smoothed = true
+
+[node name="HUD" parent="." instance=ExtResource("2_hud")]
+
+[node name="Comic" parent="." instance=ExtResource("4_comic")]

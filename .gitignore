@@ -1,0 +1,20 @@
+# Godot 引擎缓存：7.3 MB，每次导入都会变，还含本机绝对路径。永远不进仓库。
+game/.godot/
+
+# 导出产物与分发包
+game/build/
+dist/
+*.exe
+*.pck
+*.zip
+
+# 临时文件
+*.tmp
+*.log
+_check_report.txt
+_selftest_tmp/
+
+# 系统垃圾
+Thumbs.db
+.DS_Store
+desktop.ini

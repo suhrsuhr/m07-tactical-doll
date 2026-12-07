@@ -1,0 +1,23 @@
+root = true
+
+# 锁住基础格式，避免编辑器各自"帮忙"格式化造成的无意义 diff。
+[*]
+charset = utf-8
+end_of_line = lf
+insert_final_newline = true
+trim_trailing_whitespace = true
+
+# GDScript 缩进必须是 Tab（Godot 官方风格，混用空格会在混排时炸）
+[*.gd]
+indent_style = tab
+indent_size = 4
+
+# 场景/资源文件是引擎写的，不要让它自动格式化
+[*.{tscn,tres,godot,cfg,import}]
+indent_style = tab
+insert_final_newline = false
+trim_trailing_whitespace = false
+
+[*.{py,yml,md}]
+indent_style = space
+indent_size = 4

@@ -1,0 +1,29 @@
+# 行尾策略：仓库里一律 LF。
+# 本项目实测是混的——.gd/.md 曾经是 CRLF，.tscn/project.godot 是 LF。
+# 不锁这一条，每位 Windows 开发者的每次提交都会显示"整个文件都改了"，
+# diff 变成噪音，代码评审和冲突定位同时失效。
+* text=auto eol=lf
+
+*.gd       text eol=lf
+*.tscn     text eol=lf
+*.tres     text eol=lf
+*.godot    text eol=lf
+*.cfg      text eol=lf
+*.import   text eol=lf
+*.uid      text eol=lf
+*.md       text eol=lf
+*.py       text eol=lf
+*.yml      text eol=lf
+*.sh       text eol=lf
+
+# 二进制：不做行尾转换、不做行级 diff、不参与合并
+*.png   binary
+*.jpg   binary
+*.jpeg  binary
+*.gif   binary
+*.wav   binary
+*.ogg   binary
+*.ttf   binary
+*.exe   binary
+*.pck   binary
+*.zip   binary

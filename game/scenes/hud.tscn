@@ -1,0 +1,649 @@
+[gd_scene load_steps=10 format=3]
+
+[ext_resource type="Script" path="res://scripts/hud.gd" id="1_hud"]
+[ext_resource type="Script" path="res://scripts/minimap.gd" id="2_minimap"]
+[ext_resource type="Script" path="res://scripts/threat_hud.gd" id="3_threat"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_toast"]
+bg_color = Color(0.0627451, 0.0705882, 0.0941176, 0.92)
+border_width_left = 3
+border_color = Color(1, 0.831373, 0.368627, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ach"]
+bg_color = Color(0.0627451, 0.0705882, 0.0941176, 0.96)
+border_width_left = 4
+border_color = Color(1, 0.831373, 0.368627, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_title"]
+bg_color = Color(0.054902, 0.0627451, 0.0862745, 0.97)
+border_width_top = 4
+border_color = Color(1, 0.831373, 0.368627, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_btn"]
+bg_color = Color(0.121569, 0.14902, 0.203922, 0.96)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.258824, 0.309804, 0.415686, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_btn_hover"]
+bg_color = Color(0.196078, 0.235294, 0.309804, 0.98)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(1, 0.831373, 0.368627, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_tip"]
+bg_color = Color(0.0627451, 0.0705882, 0.0941176, 0.9)
+border_width_left = 3
+border_color = Color(0.42, 0.85, 1, 0.9)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[node name="HUD" type="CanvasLayer"]
+script = ExtResource("1_hud")
+
+[node name="HPBar" type="ProgressBar" parent="."]
+offset_left = 24.0
+offset_top = 20.0
+offset_right = 324.0
+offset_bottom = 44.0
+max_value = 100.0
+value = 100.0
+show_percentage = false
+
+[node name="HPLabel" type="Label" parent="."]
+offset_left = 24.0
+offset_top = 48.0
+offset_right = 324.0
+offset_bottom = 72.0
+theme_override_font_sizes/font_size = 16
+text = "100 / 100"
+
+[node name="XPBar" type="ProgressBar" parent="."]
+offset_left = 24.0
+offset_top = 78.0
+offset_right = 480.0
+offset_bottom = 94.0
+max_value = 9.0
+value = 0.0
+show_percentage = false
+
+[node name="LevelLabel" type="Label" parent="."]
+offset_left = 490.0
+offset_top = 74.0
+offset_right = 640.0
+offset_bottom = 98.0
+theme_override_font_sizes/font_size = 16
+text = "Lv.1"
+
+[node name="TimeLabel" type="Label" parent="."]
+offset_left = 996.0
+offset_top = 16.0
+offset_right = 1256.0
+offset_bottom = 46.0
+theme_override_font_sizes/font_size = 22
+text = "0:00 / 5:00"
+horizontal_alignment = 2
+
+[node name="TimeBar" type="ProgressBar" parent="."]
+offset_left = 996.0
+offset_top = 50.0
+offset_right = 1256.0
+offset_bottom = 58.0
+max_value = 300.0
+value = 0.0
+show_percentage = false
+
+[node name="KillsLabel" type="Label" parent="."]
+offset_left = 1020.0
+offset_top = 66.0
+offset_right = 1256.0
+offset_bottom = 90.0
+theme_override_font_sizes/font_size = 16
+text = "击杀 0"
+horizontal_alignment = 2
+
+[node name="Minimap" type="Control" parent="."]
+offset_left = 24.0
+offset_top = 557.0
+offset_right = 264.0
+offset_bottom = 692.0
+mouse_filter = 2
+clip_contents = true
+script = ExtResource("2_minimap")
+
+[node name="SurgeLabel" type="Label" parent="."]
+visible = false
+offset_left = 24.0
+offset_top = 98.0
+offset_right = 520.0
+offset_bottom = 122.0
+theme_override_colors/font_color = Color(1, 0.86, 0.45, 1)
+theme_override_font_sizes/font_size = 14
+text = "补给强化 20.0 秒 · 全武器伤害 +25%"
+
+[node name="DashBar" type="ProgressBar" parent="."]
+offset_left = 24.0
+offset_top = 132.0
+offset_right = 204.0
+offset_bottom = 142.0
+max_value = 3.0
+value = 3.0
+show_percentage = false
+
+[node name="DashLabel" type="Label" parent="."]
+offset_left = 212.0
+offset_top = 126.0
+offset_right = 520.0
+offset_bottom = 148.0
+theme_override_colors/font_color = Color(0.55, 1, 0.62, 1)
+theme_override_font_sizes/font_size = 14
+text = "冲刺 就绪"
+
+[node name="AegisLabel" type="Label" parent="."]
+visible = false
+offset_left = 24.0
+offset_top = 152.0
+offset_right = 520.0
+offset_bottom = 174.0
+theme_override_colors/font_color = Color(0.45, 0.95, 1, 1)
+theme_override_font_sizes/font_size = 14
+text = "相位护盾 4.2 秒后就绪"
+
+[node name="Tip" type="Panel" parent="."]
+visible = false
+offset_left = 330.0
+offset_top = 606.0
+offset_right = 950.0
+offset_bottom = 652.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_tip")
+
+[node name="Label" type="Label" parent="Tip"]
+offset_left = 18.0
+offset_top = 6.0
+offset_right = 602.0
+offset_bottom = 40.0
+theme_override_font_sizes/font_size = 15
+text = "提示"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Controls" type="Panel" parent="."]
+offset_left = 296.0
+offset_top = 548.0
+offset_right = 1076.0
+offset_bottom = 706.0
+
+[node name="Text" type="Label" parent="Controls"]
+offset_left = 28.0
+offset_top = 18.0
+offset_right = 752.0
+offset_bottom = 212.0
+theme_override_font_sizes/font_size = 18
+text = "操作：W A S D 移动　·　空格 冲刺（带无敌帧）　·　R 重开
+射击是全自动的：自动锁定射程内最近的敌人
+先选主武器，再选浮游炮　·　目标：活满 5:00　·　H 成就　·　C 图鉴"
+
+[node name="ThreatHint" type="Control" parent="."]
+visible = false
+offset_right = 1280.0
+offset_bottom = 720.0
+mouse_filter = 2
+script = ExtResource("3_threat")
+
+[node name="UpgradePanel" type="Panel" parent="."]
+offset_left = 286.0
+offset_top = 78.0
+offset_right = 994.0
+offset_bottom = 562.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_title")
+
+[node name="Title" type="Label" parent="UpgradePanel"]
+offset_left = 34.0
+offset_top = 10.0
+offset_right = 660.0
+offset_bottom = 42.0
+theme_override_font_sizes/font_size = 22
+text = "选择一项强化"
+
+[node name="Sub" type="Label" parent="UpgradePanel"]
+offset_left = 36.0
+offset_top = 40.0
+offset_right = 674.0
+offset_bottom = 60.0
+theme_override_colors/font_color = Color(0.62, 0.66, 0.74, 1)
+theme_override_font_sizes/font_size = 12
+text = ""
+
+[node name="Rule" type="ColorRect" parent="UpgradePanel"]
+offset_left = 34.0
+offset_top = 64.0
+offset_right = 674.0
+offset_bottom = 65.0
+color = Color(1, 0.831373, 0.368627, 0.28)
+
+[node name="Tag1" type="Label" parent="UpgradePanel"]
+offset_left = 34.0
+offset_top = 74.0
+offset_right = 400.0
+offset_bottom = 92.0
+theme_override_font_sizes/font_size = 12
+text = "词 条"
+
+[node name="Opt1" type="Button" parent="UpgradePanel"]
+offset_left = 34.0
+offset_top = 92.0
+offset_right = 674.0
+offset_bottom = 128.0
+theme_override_font_sizes/font_size = 18
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn")
+theme_override_styles/hover = SubResource("StyleBoxFlat_btn_hover")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_btn_hover")
+theme_override_styles/focus = SubResource("StyleBoxFlat_btn_hover")
+text = "选项 1"
+
+[node name="Detail1" type="Label" parent="UpgradePanel"]
+offset_left = 38.0
+offset_top = 130.0
+offset_right = 674.0
+offset_bottom = 178.0
+theme_override_font_sizes/font_size = 13
+autowrap_mode = 2
+text = ""
+
+[node name="Tag2" type="Label" parent="UpgradePanel"]
+offset_left = 34.0
+offset_top = 204.0
+offset_right = 400.0
+offset_bottom = 222.0
+theme_override_font_sizes/font_size = 12
+text = "词 条"
+
+[node name="Opt2" type="Button" parent="UpgradePanel"]
+offset_left = 34.0
+offset_top = 222.0
+offset_right = 674.0
+offset_bottom = 258.0
+theme_override_font_sizes/font_size = 18
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn")
+theme_override_styles/hover = SubResource("StyleBoxFlat_btn_hover")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_btn_hover")
+theme_override_styles/focus = SubResource("StyleBoxFlat_btn_hover")
+text = "选项 2"
+
+[node name="Detail2" type="Label" parent="UpgradePanel"]
+offset_left = 38.0
+offset_top = 260.0
+offset_right = 674.0
+offset_bottom = 308.0
+theme_override_font_sizes/font_size = 13
+autowrap_mode = 2
+text = ""
+
+[node name="Tag3" type="Label" parent="UpgradePanel"]
+offset_left = 34.0
+offset_top = 334.0
+offset_right = 400.0
+offset_bottom = 352.0
+theme_override_font_sizes/font_size = 12
+text = "词 条"
+
+[node name="Opt3" type="Button" parent="UpgradePanel"]
+offset_left = 34.0
+offset_top = 352.0
+offset_right = 674.0
+offset_bottom = 388.0
+theme_override_font_sizes/font_size = 18
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn")
+theme_override_styles/hover = SubResource("StyleBoxFlat_btn_hover")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_btn_hover")
+theme_override_styles/focus = SubResource("StyleBoxFlat_btn_hover")
+text = "选项 3"
+
+[node name="Detail3" type="Label" parent="UpgradePanel"]
+offset_left = 38.0
+offset_top = 390.0
+offset_right = 674.0
+offset_bottom = 438.0
+theme_override_font_sizes/font_size = 13
+autowrap_mode = 2
+text = ""
+
+[node name="RefreshHint" type="Label" parent="UpgradePanel"]
+offset_left = 34.0
+offset_top = 444.0
+offset_right = 460.0
+offset_bottom = 470.0
+theme_override_colors/font_color = Color(0.58, 0.63, 0.72, 1)
+theme_override_font_sizes/font_size = 12
+text = "不满意这三个？可以重抽一次"
+
+[node name="Refresh" type="Button" parent="UpgradePanel"]
+offset_left = 474.0
+offset_top = 440.0
+offset_right = 674.0
+offset_bottom = 476.0
+theme_override_font_sizes/font_size = 14
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn")
+theme_override_styles/hover = SubResource("StyleBoxFlat_btn_hover")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_btn_hover")
+theme_override_styles/focus = SubResource("StyleBoxFlat_btn_hover")
+text = "刷新（本次 1 次）"
+
+[node name="DeathPanel" type="Panel" parent="."]
+offset_left = 380.0
+offset_top = 210.0
+offset_right = 900.0
+offset_bottom = 510.0
+
+[node name="Result" type="Label" parent="DeathPanel"]
+offset_left = 40.0
+offset_top = 30.0
+offset_right = 480.0
+offset_bottom = 130.0
+theme_override_font_sizes/font_size = 22
+text = "机体损毁"
+
+[node name="Hint" type="Label" parent="DeathPanel"]
+offset_left = 40.0
+offset_top = 150.0
+offset_right = 480.0
+offset_bottom = 250.0
+theme_override_font_sizes/font_size = 16
+text = "按 R 再来一局"
+
+[node name="PausePanel" type="Panel" parent="."]
+visible = false
+offset_left = 330.0
+offset_top = 120.0
+offset_right = 950.0
+offset_bottom = 600.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_title")
+
+[node name="Title" type="Label" parent="PausePanel"]
+offset_left = 34.0
+offset_top = 16.0
+offset_right = 420.0
+offset_bottom = 58.0
+theme_override_font_sizes/font_size = 28
+text = "已暂停"
+
+[node name="Sub" type="Label" parent="PausePanel"]
+offset_left = 36.0
+offset_top = 58.0
+offset_right = 584.0
+offset_bottom = 82.0
+theme_override_colors/font_color = Color(0.62, 0.66, 0.74, 1)
+theme_override_font_sizes/font_size = 13
+text = "按 ESC 继续　·　H 成就一览　·　C 图鉴　·　R 重开一局"
+
+[node name="Rule" type="ColorRect" parent="PausePanel"]
+offset_left = 34.0
+offset_top = 88.0
+offset_right = 586.0
+offset_bottom = 89.0
+color = Color(1, 0.831373, 0.368627, 0.28)
+
+[node name="Build" type="Label" parent="PausePanel"]
+offset_left = 36.0
+offset_top = 100.0
+offset_right = 584.0
+offset_bottom = 252.0
+theme_override_font_sizes/font_size = 15
+autowrap_mode = 2
+text = ""
+
+[node name="Controls" type="Label" parent="PausePanel"]
+offset_left = 36.0
+offset_top = 296.0
+offset_right = 584.0
+offset_bottom = 396.0
+theme_override_colors/font_color = Color(0.74, 0.78, 0.86, 1)
+theme_override_font_sizes/font_size = 13
+autowrap_mode = 2
+text = "W A S D 移动　·　空格 冲刺（0.15 秒无敌，冲刺后 2 秒攻速 +30%）
+左上角冲刺条 = 还要多久能再冲　·　射击全自动，只锁射程内最近的敌人
+左下角小地图：白框是相机视野，金菱形是补给舱"
+
+[node name="Footer" type="Label" parent="PausePanel"]
+offset_left = 36.0
+offset_top = 420.0
+offset_right = 584.0
+offset_bottom = 448.0
+theme_override_colors/font_color = Color(0.45, 0.49, 0.57, 1)
+theme_override_font_sizes/font_size = 12
+text = "暂停中：战场完全冻结（玩家、敌人、子弹、补给舱都不动）"
+
+[node name="TitleDim" type="ColorRect" parent="."]
+visible = false
+offset_right = 1280.0
+offset_bottom = 720.0
+color = Color(0.0156863, 0.0235294, 0.0392157, 0.52)
+
+[node name="TitleCard" type="Panel" parent="."]
+visible = false
+offset_left = 250.0
+offset_top = 76.0
+offset_right = 1030.0
+offset_bottom = 620.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_title")
+
+[node name="Title" type="Label" parent="TitleCard"]
+offset_left = 60.0
+offset_top = 34.0
+offset_right = 720.0
+offset_bottom = 100.0
+theme_override_colors/font_color = Color(1, 0.909804, 0.690196, 1)
+theme_override_font_sizes/font_size = 44
+text = "M-07 战术人形"
+
+[node name="Sub" type="Label" parent="TitleCard"]
+offset_left = 62.0
+offset_top = 104.0
+offset_right = 730.0
+offset_bottom = 132.0
+theme_override_colors/font_color = Color(0.62, 0.66, 0.74, 1)
+theme_override_font_sizes/font_size = 16
+text = "俯视角 Roguelite 生存射击 · 原型"
+
+[node name="Rule" type="ColorRect" parent="TitleCard"]
+offset_left = 60.0
+offset_top = 142.0
+offset_right = 720.0
+offset_bottom = 143.0
+color = Color(1, 0.831373, 0.368627, 0.45)
+
+[node name="SecLabel" type="Label" parent="TitleCard"]
+offset_left = 60.0
+offset_top = 156.0
+offset_right = 400.0
+offset_bottom = 184.0
+theme_override_font_sizes/font_size = 16
+text = "选择难度"
+
+[node name="Diff1" type="Button" parent="TitleCard"]
+offset_left = 60.0
+offset_top = 190.0
+offset_right = 276.0
+offset_bottom = 246.0
+text = "简单"
+
+[node name="Diff2" type="Button" parent="TitleCard"]
+offset_left = 288.0
+offset_top = 190.0
+offset_right = 504.0
+offset_bottom = 246.0
+text = "普通"
+
+[node name="Diff3" type="Button" parent="TitleCard"]
+offset_left = 516.0
+offset_top = 190.0
+offset_right = 732.0
+offset_bottom = 246.0
+text = "困难"
+
+[node name="DiffDesc" type="Label" parent="TitleCard"]
+offset_left = 60.0
+offset_top = 254.0
+offset_right = 720.0
+offset_bottom = 290.0
+theme_override_colors/font_color = Color(0.74, 0.78, 0.86, 1)
+theme_override_font_sizes/font_size = 14
+autowrap_mode = 2
+text = ""
+
+[node name="Start" type="Button" parent="TitleCard"]
+offset_left = 60.0
+offset_top = 300.0
+offset_right = 496.0
+offset_bottom = 366.0
+theme_override_font_sizes/font_size = 26
+text = "开始游戏（空格）"
+
+[node name="Story" type="Button" parent="TitleCard"]
+offset_left = 504.0
+offset_top = 300.0
+offset_right = 720.0
+offset_bottom = 366.0
+theme_override_font_sizes/font_size = 16
+text = "剧情回顾"
+
+[node name="Ach" type="Button" parent="TitleCard"]
+offset_left = 60.0
+offset_top = 378.0
+offset_right = 300.0
+offset_bottom = 418.0
+theme_override_font_sizes/font_size = 16
+text = "成就一览（H）"
+
+[node name="Best" type="Label" parent="TitleCard"]
+offset_left = 316.0
+offset_top = 382.0
+offset_right = 720.0
+offset_bottom = 414.0
+theme_override_colors/font_color = Color(0.62, 0.66, 0.74, 1)
+theme_override_font_sizes/font_size = 14
+text = "历史最佳：0:00 · 0 击杀"
+horizontal_alignment = 2
+
+[node name="Hints" type="Label" parent="TitleCard"]
+offset_left = 60.0
+offset_top = 432.0
+offset_right = 720.0
+offset_bottom = 500.0
+theme_override_colors/font_color = Color(0.62, 0.66, 0.74, 1)
+theme_override_font_sizes/font_size = 13
+autowrap_mode = 2
+text = "WASD 移动 · 空格 冲刺（带无敌帧）· 射击全自动，只锁最近的目标
+第一次开始会先播四页漫画剧情（ESC 可跳过）· 之后要再看点\"剧情回顾\"
+开局：主武器三选一 → 浮游炮三选一 · 目标：活满 5:00"
+
+[node name="Footer" type="Label" parent="TitleCard"]
+offset_left = 60.0
+offset_top = 502.0
+offset_right = 720.0
+offset_bottom = 524.0
+theme_override_colors/font_color = Color(0.45, 0.49, 0.57, 1)
+theme_override_font_sizes/font_size = 12
+text = "矢量美术与漫画全部由脚本生成 · 无外部素材"
+
+[node name="AchPanel" type="Panel" parent="."]
+visible = false
+offset_left = 320.0
+offset_top = 72.0
+offset_right = 960.0
+offset_bottom = 624.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_ach")
+
+[node name="Title" type="Label" parent="AchPanel"]
+offset_left = 32.0
+offset_top = 16.0
+offset_right = 420.0
+offset_bottom = 50.0
+theme_override_font_sizes/font_size = 22
+text = "成就一览"
+
+[node name="Count" type="Label" parent="AchPanel"]
+offset_left = 420.0
+offset_top = 22.0
+offset_right = 608.0
+offset_bottom = 48.0
+theme_override_font_sizes/font_size = 14
+text = "已解锁 0 / 11"
+horizontal_alignment = 2
+
+[node name="Rule" type="ColorRect" parent="AchPanel"]
+offset_left = 32.0
+offset_top = 56.0
+offset_right = 608.0
+offset_bottom = 57.0
+color = Color(1, 0.831373, 0.368627, 0.28)
+
+[node name="Grid" type="GridContainer" parent="AchPanel"]
+offset_left = 32.0
+offset_top = 66.0
+offset_right = 608.0
+offset_bottom = 492.0
+columns = 2
+theme_override_constants/h_separation = 22
+theme_override_constants/v_separation = 4
+
+[node name="Footer" type="Label" parent="AchPanel"]
+offset_left = 32.0
+offset_top = 500.0
+offset_right = 608.0
+offset_bottom = 526.0
+theme_override_colors/font_color = Color(0.62, 0.66, 0.74, 1)
+theme_override_font_sizes/font_size = 12
+text = "按 H 关闭　·　打开时游戏暂停　·　左右两列按阅读顺序排"
+
+[node name="AchToast" type="Panel" parent="."]
+visible = false
+offset_left = 984.0
+offset_top = 112.0
+offset_right = 1256.0
+offset_bottom = 250.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_toast")
+
+[node name="Tag" type="Label" parent="AchToast"]
+offset_left = 16.0
+offset_top = 8.0
+offset_right = 256.0
+offset_bottom = 30.0
+theme_override_colors/font_color = Color(1, 0.831373, 0.368627, 1)
+theme_override_font_sizes/font_size = 12
+text = "★ 成就解锁"
+
+[node name="Name" type="Label" parent="AchToast"]
+offset_left = 16.0
+offset_top = 30.0
+offset_right = 256.0
+offset_bottom = 130.0
+theme_override_font_sizes/font_size = 15
+autowrap_mode = 2
+text = "成就名"
