@@ -89,7 +89,9 @@
    第一次会先导入资源（约 20 秒），等它跑完。
 3. 按 **F5**。
 
-> **不想装引擎的人**：工程里已经配好 Windows 导出预设（`export_presets.cfg`），
+> **只想玩、不想装引擎**：[Releases](https://github.com/suhrsuhr/m07-tactical-doll/releases/tag/v1.0)
+> 里有打好的 Windows 包 `M-07-tactical-doll-win64.zip`（约 42 MB，解压双击 `M-07.exe`，免安装、不联网）。
+> 想自己再打一次也可以：工程里已配好 Windows 导出预设（`export_presets.cfg`），
 > 编辑器里 `项目 → 导出… → 导出项目` 就能得到单文件 `M-07.exe`（约 109 MB，pck 内嵌，拷给人就能跑）。
 > 第一次导出要先在 `编辑器 → 管理导出模板` 里装一次模板（约 1 GB，只装一次）。
 
