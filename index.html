@@ -215,6 +215,50 @@ const engine = new Engine(GODOT_CONFIG);
 	}
 }());
 		</script>
-	</body>
+	
+<style>
+#dsh-diag{position:fixed;left:0;right:0;top:0;z-index:9999;background:#1a0d12ee;color:#ffd7d7;
+  font:13px/1.5 Consolas,monospace;padding:10px 14px;white-space:pre-wrap;max-height:55vh;overflow:auto;
+  border-bottom:2px solid #ff6b6b;display:none}
+#dsh-diag b{color:#ff9d9d}
+</style>
+<div id="dsh-diag"></div>
+<script>
+(function(){
+  var box = document.getElementById('dsh-diag');
+  var lines = [];
+  function show(){
+    box.style.display = 'block';
+    box.innerHTML = '<b>诊断信息（请把这块截图发给开发者）</b>\n' + lines.join('\n');
+  }
+  function add(s){ lines.push(s); show(); }
+  window.addEventListener('error', function(e){
+    add('ERROR: ' + (e.message || e.type) + (e.filename ? '  @ ' + e.filename + ':' + e.lineno : ''));
+    if (e.error && e.error.stack) add('STACK: ' + String(e.error.stack).split('\n').slice(0,4).join(' | '));
+  }, true);
+  window.addEventListener('unhandledrejection', function(e){
+    add('REJECTION: ' + (e.reason && (e.reason.message || e.reason)) );
+  });
+  var origErr = console.error.bind(console);
+  console.error = function(){
+    try { add('console.error: ' + Array.prototype.join.call(arguments, ' ')); } catch(_){}
+    origErr.apply(null, arguments);
+  };
+  var gl2 = false;
+  try { var c = document.createElement('canvas'); gl2 = !!c.getContext('webgl2'); } catch(_){}
+  var info = [
+    'UA: ' + navigator.userAgent,
+    'WebGL2: ' + (gl2 ? 'yes' : 'NO'),
+    'crossOriginIsolated: ' + (window.crossOriginIsolated === true),
+    'SharedArrayBuffer: ' + (typeof SharedArrayBuffer !== 'undefined')
+  ].join('\n');
+  lines.push(info);
+  if (!gl2) { add('浏览器不支持 WebGL2 —— 这就是报错原因：Godot 4 网页版必须有 WebGL2。'); }
+  // 3 秒后若仍在加载，也把诊断显示出来（便于用户截图）
+  setTimeout(function(){ if (lines.length) show(); }, 3000);
+  window.__dshDiag = add;
+})();
+</script>
+</body>
 </html>
 
