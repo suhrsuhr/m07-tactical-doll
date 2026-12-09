@@ -91,7 +91,9 @@
 
 > **只想玩、不想装引擎**：[Releases](https://github.com/suhrsuhr/m07-tactical-doll/releases/tag/v1.0)
 > 里有打好的 Windows 包 `M-07-tactical-doll-win64.zip`（约 42 MB，解压双击 `M-07.exe`，免安装、不联网）。
-> 想自己再打一次也可以：工程里已配好 Windows 导出预设（`export_presets.cfg`），
+> **不想下载**：浏览器直接玩 —— <https://suhrsuhr.github.io/m07-tactical-doll/>
+> （Godot Web 导出，首次加载约 44 MB，键盘鼠标都支持；帧率与音质不如桌面版，只适合"先看一眼"）。
+> 想自己再打一次也可以：工程里已配好 Windows / Web 两份导出预设（`export_presets.cfg`），
 > 编辑器里 `项目 → 导出… → 导出项目` 就能得到单文件 `M-07.exe`（约 109 MB，pck 内嵌，拷给人就能跑）。
 > 第一次导出要先在 `编辑器 → 管理导出模板` 里装一次模板（约 1 GB，只装一次）。
 
