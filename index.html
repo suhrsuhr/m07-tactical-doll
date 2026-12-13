@@ -1,9 +1,10 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>M-07 鎴樻湳浜哄舰 路 鍙帺鍘熷瀷</title>
+<title>M-07 战术人形 · 可玩原型</title>
+<link rel="icon" href="shots/gameplay.jpg">
 <style>
   :root{--bg:#0b0e14;--fg:#e8ecf5;--dim:#8b97ad;--gold:#ffd45e;--cyan:#8ae0ff;--line:#232c3d}
   *{box-sizing:border-box}
@@ -37,38 +38,41 @@
 <body>
 <div class="wrap">
   <div class="sub">TACTICAL DOLL / WEB BUILD</div>
-  <h1>M-07 鎴樻湳浜哄舰</h1>
-  <p class="lead">Godot 4 鍗曟満 roguelite 鐢熷瓨灏勫嚮 路 涓€灞€ 5 鍒嗛挓 路 10 鎶婃鍣?/ 15 绉嶈瘝鏉?/ 10 绉嶆晫浜?/ 21 鏉℃垚灏?br>
-    浠ｇ爜銆佹暟鍊笺€佺編鏈€侀煶棰戝叏閮ㄤ粠闆跺仛鍑猴紝鏃犱换浣曞閮ㄧ礌鏉愩€?/p>
+  <h1>M-07 战术人形</h1>
+  <p class="lead">Godot 4 单机 roguelite 生存射击 · 一局 5 分钟 · 10 把武器 / 15 种词条 / 10 种敌人 / 21 条成就<br>
+    代码、数值、美术、音频全部从零做出，无任何外部素材。</p>
 
   <div class="btns">
-    <a class="btn primary" href="https://github.com/suhrsuhr/m07-tactical-doll/releases/download/v1.0/M-07-tactical-doll-win64.zip">涓嬭浇 Windows 鐗堬紙42 MB锛屾帹鑽愶級</a>
-    <a class="btn play" href="./play/">娴忚鍣ㄨ瘯鐜╋紙闇€绛変笅杞斤級</a>
-    <a class="btn" href="https://github.com/suhrsuhr/m07-tactical-doll/releases/download/v1.0/M-07-demo-video.mp4">鐪?6 鍒嗛挓璁茶В</a>
+    <a class="btn primary" href="https://github.com/suhrsuhr/m07-tactical-doll/releases/download/v1.0/M-07-tactical-doll-win64.zip">下载 Windows 版（42 MB，推荐）</a>
+    <a class="btn play" href="./play/">浏览器试玩（需先下载 10 MB）</a>
+    <a class="btn" href="https://github.com/suhrsuhr/m07-tactical-doll/releases/download/v1.0/M-07-demo-video.mp4">看 6 分钟讲解</a>
   </div>
 
   <div class="note">
-    <b>鍏充簬缃戦〉鐗堜负浠€涔堟參锛?/b>瀹冭鍏堟妸 37 MB 鐨勫紩鎿庯紙鍘嬬缉鍚?10 MB锛変笅杞藉畬鎵嶈兘寮€濮嬨€?    鍥藉唴鐩磋繛 GitHub 瀹炴祴鍙湁 30 KB/s 宸﹀彸锛屼篃灏辨槸瑕佸ソ鍑犲垎閽熸墠鍑虹敾闈⑩€斺€斾笉鏄潖浜嗭紝鏄湪涓嬩笢瑗裤€?    鎯宠椤虹晠鐜╋紝<b>璇风敤宸﹁竟鐨?Windows 鍖?/b>锛氫竴娆′笅杞?42 MB锛岃В鍘嬪弻鍑诲氨杩涙父鎴忋€?  </div>
+    <b>网页版为什么慢：</b>它要先把 37 MB 的引擎（压缩后约 10 MB）下载完才能出画面。
+    国内直连 GitHub 实测只有 30 KB/s 左右，需要好几分钟——不是坏了，是在下东西。
+    想顺畅玩，<b>请用左边的 Windows 包</b>：一次下载 42 MB，解压双击就进游戏。
+  </div>
 
   <div class="shots">
-    <div class="shot wide"><img src="shots/gameplay.jpg" alt="娓告垙鐢婚潰" loading="lazy">
-      <p>瀹炴満涓€甯э細鍧犳満鐜板満銆佽嚜鍔ㄧ储鏁屻€佸乏涓婄敓鍛?鍐插埡銆佸乏涓嬪皬鍦板浘銆佸彸涓婂瓨娲绘椂闂?/p></div>
-    <div class="shot"><img src="shots/title.jpg" alt="鏍囬鐣岄潰" loading="lazy">
-      <p>鏍囬鐣岄潰锛氫笁妗ｉ毦搴?+ 鍙充晶瑙掕壊妗ｆ</p></div>
-    <div class="shot"><img src="shots/enemies.jpg" alt="鏁屼汉涓€瑙? loading="lazy">
-      <p>10 绉嶆晫浜猴細鍥涚杩滅▼鍚勯€间綘鎹竴绉嶈翰娉?/p></div>
+    <div class="shot wide"><img src="shots/gameplay.jpg" alt="游戏画面">
+      <p>实机一帧：坠机现场、自动索敌、左上生命/冲刺、左下小地图、右上存活时间与击杀数</p></div>
+    <div class="shot"><img src="shots/title.jpg" alt="标题界面">
+      <p>标题界面：三档难度 + 右侧角色档案</p></div>
+    <div class="shot"><img src="shots/enemies.jpg" alt="敌人一览">
+      <p>10 种敌人：四种远程各逼你换一种躲法</p></div>
   </div>
 
   <div class="facts">
-    <div class="fact"><b>37 杞?/b><span>杩唬锛岄€愯疆璁板綍鍦?PROCESS.md</span></div>
-    <div class="fact"><b>5:54</b><span>璁茶В瑙嗛锛屽惈宸茬煡涓嶈冻</span></div>
-    <div class="fact"><b>3 浜?/b><span>鐪熶汉璇曠帺锛屽弽棣堝師璇濈収褰?/span></div>
-    <div class="fact"><b>0</b><span>澶栭儴绱犳潗 / 绗笁鏂瑰簱</span></div>
+    <div class="fact"><b>37 轮</b><span>迭代，逐轮记录在 PROCESS.md</span></div>
+    <div class="fact"><b>5:54</b><span>讲解视频，含已知不足</span></div>
+    <div class="fact"><b>3 人</b><span>真人试玩，反馈原话照录</span></div>
+    <div class="fact"><b>0</b><span>外部素材 / 第三方库</span></div>
   </div>
 
   <footer>
-    婧愮爜涓庢枃妗ｏ細<a href="https://github.com/suhrsuhr/m07-tactical-doll">github.com/suhrsuhr/m07-tactical-doll</a>
-    銆€路銆€
+    源码与文档：<a href="https://github.com/suhrsuhr/m07-tactical-doll">github.com/suhrsuhr/m07-tactical-doll</a>
+    　·　
     <a href="https://github.com/suhrsuhr/m07-tactical-doll/releases/tag/v1.0">Releases</a>
   </footer>
 </div>
