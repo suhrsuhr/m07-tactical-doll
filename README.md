@@ -91,8 +91,11 @@
 
 > **只想玩、不想装引擎**：[Releases](https://github.com/suhrsuhr/m07-tactical-doll/releases/tag/v1.0)
 > 里有打好的 Windows 包 `M-07-tactical-doll-win64.zip`（约 42 MB，解压双击 `M-07.exe`，免安装、不联网）。
-> **不想下载**：浏览器直接玩 —— <https://suhrsuhr.github.io/m07-tactical-doll/>
-> （Godot Web 导出，首次加载约 44 MB，键盘鼠标都支持；帧率与音质不如桌面版，只适合"先看一眼"）。
+> **网页版说明（重要）**：<https://suhrsuhr.github.io/m07-tactical-doll/> 是项目介绍页，
+> 浏览器试玩在它下面的 `/play/`。**它需要先下载 37 MB 引擎（压缩后约 10 MB）才能出画面**，
+> 而国内直连 GitHub 实测只有 ~30 KB/s，等于要好几分钟到几十分钟——**不是坏了，是在下载**。
+> 页面上有进度百分比和等待时长，也给了「下载 Windows 版」的按钮。
+> 想要顺畅体验请用桌面版：**一次 42 MB，解压双击即玩**。
 > **想先看一遍再玩**：[6 分钟讲解视频](https://github.com/suhrsuhr/m07-tactical-doll/releases/download/v1.0/M-07-demo-video.mp4)
 > （16 段、5:54，从"这是什么"讲到"已知不足"，画面全是这台机器上真跑出来的帧）。
 > 想自己再打一次也可以：工程里已配好 Windows / Web 两份导出预设（`export_presets.cfg`），
