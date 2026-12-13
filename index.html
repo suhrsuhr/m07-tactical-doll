@@ -272,8 +272,10 @@ const engine = new Engine(GODOT_CONFIG);
     var el = document.getElementById('status-progress');
     var p = 0, known = false;
     if (el && el.max > 0) { p = el.value / el.max; known = true; }
-    // 引擎启动后会把 #status 整个移除，那时撤掉这层遮罩
-    if (!document.getElementById('status')) {
+    // 只有画布真的被引擎接管（宽高不再停在 300×150）才撤掉这层遮罩。
+    // 不能用 "#status 不存在" 判断：Godot 会提前把它移除，按那个判断会提前黑屏。
+    var cv = document.querySelector('canvas');
+    if (cv && cv.width > 320 && cv.height > 200) {
       document.getElementById('dsh-load').style.display = 'none';
       clearInterval(timer);
       return;
